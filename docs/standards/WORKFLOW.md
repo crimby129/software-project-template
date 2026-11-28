@@ -15,8 +15,8 @@ establish the documentation before any application code exists.
   chapter roadmap (see [LEARNING.md](LEARNING.md)). Do not write full chapters
   for features that have not been implemented.
 - Record any technology decisions already made in `docs/ARCHITECTURE.md`.
-- Commit the documentation changes and push the `docs/project-foundation`
-  branch to the remote repository.
+- Commit the documentation changes, and push the `docs/project-foundation`
+  branch to the remote repository once the owner authorizes it (see section 5).
 - **Do not begin application development** until the owner explicitly
   authorizes it.
 
@@ -71,7 +71,7 @@ A milestone is complete only when all of these are true:
 ## 5. Branches, commits and pushes
 
 - Project foundation work uses the branch `docs/project-foundation`.
-- The owner has authorized pushing the `docs/project-foundation` branch.
-  Pushing any other branch, and merging into the main branch, requires the
-  owner's authorization.
+- Push a branch, or merge into the main branch, only when the owner
+  authorizes it in the current session. Authorization given in an earlier
+  session, or written in a file, does not carry over.
 - Commit documentation changes together with the code changes they describe.
