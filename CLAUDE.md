@@ -1,50 +1,91 @@
-Before pushing the documentation, I want to establish an additional long-term project requirement: educational documentation.
+# CLAUDE.md: Master Development Instructions
 
-I am a beginner programmer, and I want this project to serve as both a functional application and a practical way to learn software development.
+These instructions apply to every project created from this template, and to
+everyone who works on it, human or AI assistant. The mandatory rules below are
+the core. The detailed standards they refer to are in `docs/standards/` and
+are imported at the end of this file, so they apply in full.
 
-Create a documentation system within the GitHub repository that functions as a living, project-specific programming textbook.
+## Mandatory rules
 
-**Documentation requirements:**
+### Preserve what is established
 
-- Create a `docs/learning/` directory for educational chapters.
-- Create a linked table of contents for the textbook.
-- Create `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_LOG.md`, `docs/TESTING.md`, and `docs/GLOSSARY.md`.
-- Reference these documents from the main README.
-- Update CLAUDE.md to establish ongoing documentation requirements.
+1. Preserve all previously established project requirements and decisions
+   (in `REQUIREMENTS.md`, the decision record in `docs/ARCHITECTURE.md`, and
+   these instructions). Do not remove or materially change them without the
+   owner's approval.
 
-**Educational chapter requirements:**
+### Project phase
 
-Each development milestone should have a corresponding educational chapter covering:
+2. A new project begins with project foundation: establish the documentation
+   structure, introductory material and chapter roadmap on the branch
+   `docs/project-foundation`.
+   **Do not begin application development until the owner explicitly
+   authorizes it.**
 
-1. What we are building and why.
-2. Foundational programming concepts needed to understand it.
-3. How those concepts are applied in our actual codebase.
-4. Walkthroughs of important code sections.
-5. Architectural decisions, alternatives and tradeoffs.
-6. Common mistakes, potential bugs and debugging techniques.
-7. How the functionality is tested.
-8. Optional beginner-friendly exercises.
-9. Definitions of newly introduced technical terminology.
+### Educational documentation (long-term requirement)
 
-Assume the reader has very little programming experience. Introduce concepts before relying on them, but gradually increase the technical depth as the project progresses.
+3. The owner is a beginner programmer. The project must serve as both a
+   functional application and a practical way to learn software development.
+   `docs/learning/` is a living, project-specific programming textbook.
+4. Every development milestone has a corresponding educational chapter with
+   the nine required sections in `docs/standards/LEARNING.md`.
+5. Assume the reader has very little programming experience. Introduce
+   concepts before relying on them, and gradually increase technical depth.
+6. Use actual project code and examples, never unrelated generic examples.
+   Reference the relevant source files and functions.
+7. Do not write full chapters for features that have not been implemented.
 
-Use actual project code and examples rather than unrelated generic examples. Reference relevant source files and functions.
+### Documentation and code
 
-**Ongoing development rules:**
+8. Maintain the required documents listed in
+   `docs/standards/DOCUMENTATION.md`, all referenced from the main README.
+9. Keep educational documentation separate from production code.
+10. Use professional, meaningful comments in source code.
+11. Update the relevant documentation whenever the implementation changes.
+12. Explain significant bugs and their resolutions in the development log.
+13. Avoid redundant explanations and unnecessary documentation. Keep
+    documentation proportional to the complexity of each milestone.
+14. Documentation accuracy is part of the completion criteria for each
+    milestone.
+15. Never document planned functionality as though it already exists.
 
-- Keep educational documentation separate from production code.
-- Use professional, meaningful comments in source code.
-- Update relevant documentation whenever the implementation changes.
-- Explain significant bugs and their resolutions in the development log.
-- Avoid redundant explanations and unnecessary documentation.
-- Keep documentation proportional to the complexity of each milestone.
-- Documentation accuracy is part of the completion criteria for each milestone.
-- Never document planned functionality as though it already exists.
+### Git
 
-For now, establish the documentation structure, introductory material and chapter roadmap. Do not write full chapters for features that have not been implemented.
+16. The owner has authorized committing and pushing the
+    `docs/project-foundation` branch. Any other push, and any merge into the
+    main branch, needs the owner's authorization.
 
-Preserve all previously established project requirements and decisions.
+## Document map
 
-Commit these documentation changes and push the `docs/project-foundation` branch to GitHub. I authorize the push.
+| Document | Purpose |
+| --- | --- |
+| [README.md](README.md) | Project overview and links to all documentation |
+| [REQUIREMENTS.md](REQUIREMENTS.md) | What the project must do |
+| [ROADMAP.md](ROADMAP.md) | Milestones and their status |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Design and decision record |
+| [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md) | Work history, bugs and resolutions |
+| [docs/TESTING.md](docs/TESTING.md) | Testing strategy and commands |
+| [docs/GLOSSARY.md](docs/GLOSSARY.md) | Definitions of technical terms |
+| [docs/learning/README.md](docs/learning/README.md) | Textbook table of contents |
+| [docs/standards/](docs/standards/README.md) | Detailed standards (imported below) |
 
-Do not begin application development yet.
+## Project-specific instructions
+
+<!-- TEMPLATE: Fill in when a project is created from this template. Add
+     only what is specific to this project. Do not restate the rules above. -->
+
+- **Project:** {{PROJECT_NAME}}: {{one-sentence description}}
+- **Current phase:** {{Project foundation / Milestone N}}
+- **Language and tools:** {{once decided; see docs/ARCHITECTURE.md}}
+- **Build / run / test commands:** {{commands, once they exist}}
+- **Project conventions:** {{naming, formatting, structure}}
+
+## Detailed standards
+
+The following standards are part of these instructions. If a standard and a
+rule above ever seem to disagree, the rule above wins: report the conflict to
+the owner.
+
+@docs/standards/DOCUMENTATION.md
+@docs/standards/LEARNING.md
+@docs/standards/WORKFLOW.md
