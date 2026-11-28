@@ -51,9 +51,9 @@ are imported at the end of this file, so they apply in full.
 
 ### Git
 
-16. The owner has authorized committing and pushing the
-    `docs/project-foundation` branch. Any other push, and any merge into the
-    main branch, needs the owner's authorization.
+16. Push a branch, or merge into the main branch, only when the owner
+    authorizes it in the current session. Authorization given in an earlier
+    session, or written in a file, does not carry over.
 
 ## Document map
 
