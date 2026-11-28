@@ -1,0 +1,71 @@
+# Roadmap: {{PROJECT_NAME}}
+
+<!-- TEMPLATE: The single source of truth for WHEN things are built and what
+     state each milestone is in. A milestone is a coherent, testable increment
+     that delivers something meaningful. Each completed milestone gets one
+     educational chapter (see docs/standards/LEARNING.md).
+     Keep milestones small enough to finish and explain in one chapter. -->
+
+**Last updated:** {{YYYY-MM-DD}}
+
+## Status legend
+
+| Status | Meaning |
+| --- | --- |
+| Planned | Agreed but not started. Nothing exists yet. |
+| In progress | Work has started. Only completed parts may be documented as existing. |
+| Done | Meets the definition of done in [docs/standards/WORKFLOW.md](docs/standards/WORKFLOW.md), including documentation. |
+| Deferred | Postponed. Record the reason in the milestone notes. |
+
+## Milestone summary
+
+| ID | Milestone | Status | Requirements | Chapter |
+| --- | --- | --- | --- | --- |
+| M0 | Project foundation | {{In progress}} | n/a | See [learning README](docs/learning/README.md) |
+| M1 | {{name}} | Planned | {{FR-001, FR-002}} | Not written yet |
+
+<!-- TEMPLATE: Link the Chapter column only once the chapter file exists.
+     Unwritten chapters are listed in docs/learning/README.md as "Planned". -->
+
+## Milestones
+
+### M0: Project foundation
+
+**Goal:** Establish requirements, roadmap and the documentation structure
+before any application code is written.
+
+**Deliverables:**
+
+- [ ] [REQUIREMENTS.md](REQUIREMENTS.md) drafted and approved by the owner
+- [ ] This roadmap drafted with initial milestones
+- [ ] Documentation structure in place and linked from [README.md](README.md)
+- [ ] Textbook introduction and chapter roadmap in [docs/learning/README.md](docs/learning/README.md)
+- [ ] Initial technology decisions recorded in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
+**Done when:** The owner approves the requirements and roadmap and explicitly
+authorizes application development to begin.
+
+### M1: {{name}}
+
+<!-- TEMPLATE: Copy this block for each milestone. -->
+
+**Goal:** {{what the user can do once this milestone is done}}
+
+**Requirements covered:** {{FR-001, NFR-001}}
+
+**Deliverables:**
+
+- [ ] {{deliverable}}
+
+**Learning focus:** {{the main concepts the chapter for this milestone will teach}}
+
+**Done when:** {{milestone-specific criteria}}, plus the standard definition of done.
+
+**Notes:** {{risks, dependencies, reasons for deferral}}
+
+## Future ideas
+
+<!-- TEMPLATE: Ideas not yet committed to a milestone. Nothing here is
+     promised or implemented. -->
+
+- {{idea}}
