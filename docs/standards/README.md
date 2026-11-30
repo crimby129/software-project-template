@@ -10,7 +10,7 @@ the owner and fixed.
 | --- | --- |
 | [DOCUMENTATION.md](DOCUMENTATION.md) | The required documents, when to update each one, accuracy and link checks |
 | [LEARNING.md](LEARNING.md) | The educational textbook: audience, chapter structure, progression |
-| [WORKFLOW.md](WORKFLOW.md) | Project phases, milestones, definition of done, bugs, branches and pushes |
+| [WORKFLOW.md](WORKFLOW.md) | Project stages, milestone planning and phases, autonomy, testing, git, escalation, phase reports and handoffs, definition of done |
 
 These standards are project-independent. Project-specific details (language,
 commands, conventions) belong in the **Project-specific instructions** section

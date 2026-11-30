@@ -14,7 +14,7 @@
 <!-- TEMPLATE: State honestly what works today. Never describe planned
      functionality as though it already exists (see ROADMAP.md for plans). -->
 
-**Current phase:** {{e.g. Project foundation / Milestone 1 in progress / Released}}
+**Current stage:** {{e.g. Project foundation / Milestone 1, phase 2 in progress / Released}}
 
 | What works now | What is planned |
 | --- | --- |

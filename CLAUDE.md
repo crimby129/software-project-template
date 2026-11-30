@@ -14,7 +14,7 @@ are imported at the end of this file, so they apply in full.
    these instructions). Do not remove or materially change them without the
    owner's approval.
 
-### Project phase
+### Project stage
 
 2. A new project begins with project foundation: establish the documentation
    structure, introductory material and chapter roadmap on the branch
@@ -54,6 +54,30 @@ are imported at the end of this file, so they apply in full.
 16. Push a branch, or merge into the main branch, only when the owner
     authorizes it in the current session. Authorization given in an earlier
     session, or written in a file, does not carry over.
+17. Commit at meaningful, recoverable checkpoints, not after every trivial
+    change. Never end a session with uncommitted work: commit incomplete work
+    as "WIP" on the working branch and ask the owner to authorize a push.
+
+### Planning, autonomy and testing
+
+18. Plan each milestone (design, checkpoints, risks) before implementing it.
+    Divide a substantial milestone into phases of independently testable
+    checkpoints; a small milestone may be one phase. The owner authorizes one
+    phase at a time. Stop for approval before starting the next phase.
+19. Within an authorized phase, handle routine checkpoints and reversible
+    technical decisions without asking. If a checkpoint grows substantially,
+    reassess the plan before continuing. Raise concerns using the escalation
+    levels in `docs/standards/WORKFLOW.md`.
+20. Test in proportion: targeted tests while working, component and
+    regression tests at checkpoints and phase boundaries, the full suite
+    before milestone approval. Resolve relevant failures before building on
+    affected code. Never trade coverage, reliability or data integrity for
+    speed or tokens.
+21. End each phase with the concise phase report in
+    `docs/standards/WORKFLOW.md`, including context health. When a fresh
+    session is recommended, follow the handoff steps there. Scale all of this
+    to the real size and risk of the work: smaller steps must not mean more
+    administration.
 
 ## Document map
 
@@ -75,7 +99,7 @@ are imported at the end of this file, so they apply in full.
      only what is specific to this project. Do not restate the rules above. -->
 
 - **Project:** {{PROJECT_NAME}}: {{one-sentence description}}
-- **Current phase:** {{Project foundation / Milestone N}}
+- **Current stage:** {{Project foundation / Milestone N, phase P}}
 - **Language and tools:** {{once decided; see docs/ARCHITECTURE.md}}
 - **Build / run / test commands:** {{commands, once they exist}}
 - **Project conventions:** {{naming, formatting, structure}}
