@@ -57,6 +57,12 @@ authorizes application development to begin.
 
 - [ ] {{deliverable}}
 
+**Phases:** <!-- TEMPLATE: Each phase ends at a testable stopping point and is
+authorized separately (see docs/standards/WORKFLOW.md section 2). A small
+milestone may have a single phase. Status: Planned / Authorized / Done. -->
+
+- {{P1: name, main checkpoints}} ({{Planned}})
+
 **Learning focus:** {{the main concepts the chapter for this milestone will teach}}
 
 **Done when:** {{milestone-specific criteria}}, plus the standard definition of done.

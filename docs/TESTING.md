@@ -30,6 +30,10 @@
 
 **Expected result:** {{what a passing run looks like}}
 
+Which tests to run at each stage of development (targeted, checkpoint,
+full suite) is set in
+[WORKFLOW.md section 4](standards/WORKFLOW.md#4-testing-during-development).
+
 ## 3. Test organization
 
 <!-- TEMPLATE: Where tests live and how they are named, so a newcomer can
