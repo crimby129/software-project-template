@@ -192,3 +192,38 @@ A milestone is complete only when all of these are true:
 - [ ] New terms are in `docs/GLOSSARY.md`.
 - [ ] `ROADMAP.md` and the `README.md` status are updated.
 - [ ] Every documentation link has been verified.
+
+## 11. Feature design and scope control
+
+The core of the product comes first. Supplemental features should enhance it
+without becoming essential to it.
+
+### Reversibility and architectural simplicity
+
+- Keep supplemental features modular, and removable without destabilizing
+  core functionality.
+- Separate presentation, behaviour and data storage wherever practical.
+- Prefer localized implementations and meaningful, self-contained commits.
+- Before implementing a feature, consider what it would cost to simplify or
+  remove it later.
+- Challenge unnecessary coupling between unrelated parts of the system.
+- Avoid speculative abstractions, elaborate plugin architectures and
+  unnecessary feature flags.
+
+### Prioritization
+
+Classify every proposed feature confidently as one of:
+
+| Class | Meaning |
+| --- | --- |
+| Implement now | Belongs to the current, authorized work |
+| End-of-milestone polish | Worth doing, after the milestone's functional work is approved |
+| Later milestone | Belongs to a planned future milestone |
+| Post-MVP | Not needed for the first complete version |
+| Reject | Not worth its cost, or against the project's purpose |
+
+Weigh cumulative complexity, maintainability, performance, reliability,
+reversibility and alignment with the project's original purpose. Challenge
+scope creep and unnecessary complexity rather than agreeing automatically,
+and recommend a clear course of action. The owner makes the final call;
+record it in `ROADMAP.md` (and `REQUIREMENTS.md` when a requirement changes).

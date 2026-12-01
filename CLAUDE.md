@@ -79,6 +79,17 @@ are imported at the end of this file, so they apply in full.
     to the real size and risk of the work: smaller steps must not mean more
     administration.
 
+### Design and scope
+
+22. Keep supplemental features modular and removable, separate
+    presentation, behaviour and data storage where practical, and avoid
+    speculative abstractions, plugin architectures and unnecessary feature
+    flags.
+23. Classify every proposed feature (implement now, end-of-milestone polish,
+    later milestone, post-MVP, or reject), challenge scope creep rather than
+    agreeing automatically, and recommend a clear course of action. Details
+    in section 11 of `docs/standards/WORKFLOW.md`.
+
 ## Document map
 
 | Document | Purpose |
