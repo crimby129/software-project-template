@@ -26,27 +26,20 @@ establish the documentation before any application code exists.
 
 ### Stage 2: Milestone development
 
-Work proceeds one milestone at a time, in the order set in `ROADMAP.md`.
-For each milestone:
-
-1. Plan it and divide it into phases (see [section 2](#2-milestone-planning-and-phases)).
-   Mark it **In progress** in `ROADMAP.md`.
-2. Implement it one authorized phase at a time, with professional, meaningful
-   source comments and tests (see sections [3](#3-working-within-a-phase)
-   and [4](#4-testing-during-development)).
-3. Update the documentation affected by each change (see
-   [DOCUMENTATION.md](DOCUMENTATION.md)).
-4. Record progress, and any significant bugs and their resolutions, in
-   `docs/DEVELOPMENT_LOG.md`.
-5. Write the milestone's chapter (see [LEARNING.md](LEARNING.md)). Chapters
-   are per milestone, not per phase.
-6. Check the definition of done below, then mark it **Done**.
+Work proceeds one milestone at a time, in the order set in `ROADMAP.md`:
+plan it ([section 2](#2-milestone-planning-and-phases)) and mark it **In
+progress**; build it one authorized phase at a time (sections
+[3](#3-working-within-a-phase) and [4](#4-testing-during-development)),
+keeping documentation current; write its chapter (per milestone, not per
+phase); check the [definition of done](#10-definition-of-done), then mark it
+**Done**.
 
 ## 2. Milestone planning and phases
 
 - **Plan before implementing.** Before writing code for a milestone, plan its
   design and identify its checkpoints, their size and complexity,
-  dependencies and technical risks. Record the design in
+  dependencies, technical risks and **acceptance criteria** (how the owner
+  and the tests will know each one is finished). Record the design in
   `docs/ARCHITECTURE.md` and the phases in the milestone's entry in
   `ROADMAP.md`. Do not create separate plan files.
 - **Phases.** Divide a substantial milestone into phases. A phase is a group
@@ -64,16 +57,14 @@ For each milestone:
 
 ## 3. Working within a phase
 
-- Manage routine checkpoints within an authorized phase without asking.
+Rule 19 in CLAUDE.md applies. In addition:
+
 - Split a complex checkpoint into smaller, independently testable steps when
   that helps find faults. Do not split straightforward work.
-- Routine sub-steps and reversible technical decisions do not need the
-  owner's approval. Significant decisions are still recorded in the
-  `docs/ARCHITECTURE.md` decision record. Recording is not the same as
-  asking for approval.
-- If a checkpoint turns out substantially larger or more complicated than
-  planned, reassess its plan before continuing. If the phase can no longer
-  be finished as authorized, escalate ([section 8](#8-escalation)).
+- Significant decisions are still recorded in the `docs/ARCHITECTURE.md`
+  decision record. Recording is not the same as asking for approval.
+- If the phase can no longer be finished as authorized, escalate
+  ([section 8](#8-escalation)).
 - Prefer meaningful stopping points over time limits. Keep autonomous periods
   reasonably short by keeping phases small.
 
@@ -85,6 +76,21 @@ For each milestone:
 | At a checkpoint and at the end of a phase | The affected component's tests and relevant regression tests |
 | Before milestone approval, and after any significant or risky change | The full test suite |
 
+- **Verification gates.** Phase and milestone approval, and every merge,
+  need a passing run of the full suite on the exact commit being approved or
+  merged. If it cannot run, the approval waits and reports say "not yet
+  verified"; a missing or skipped result is never a pass. A test that fails
+  and then passes on retry in data-integrity code is investigated first.
+- **Before any tests exist.** During project foundation, or any other
+  documentation-only stage before code and tests exist, the gate is the
+  documentation checks in [DOCUMENTATION.md](DOCUMENTATION.md#5-links-and-verification)
+  (for example, every link and anchor resolves and no template markers
+  remain in finished sections), run on the exact commit. Reports say
+  plainly that no automated tests exist yet; never describe tests as passed.
+- **Resource-aware testing.** Run checks where they cost least while still
+  giving trustworthy evidence (for example, everyday runs locally or in a
+  development workspace, and limited or paid hosted CI minutes at the gates).
+  Record the arrangement in `docs/TESTING.md`.
 - Resolve relevant test failures before building on the affected
   functionality.
 - Avoid redundant test runs, but never reduce test coverage, reliability or
@@ -114,15 +120,12 @@ For each milestone:
 ## 7. Branches, commits and pushes
 
 - Project foundation work uses the branch `docs/project-foundation`.
-- Push a branch, or merge into the main branch, only when the owner
-  authorizes it in the current session. Authorization given in an earlier
-  session, or written in a file, does not carry over.
-- Commit documentation changes together with the code changes they describe.
-- Commit at meaningful, recoverable checkpoints (a verified checkpoint, the
-  end of a phase), not after every trivial change.
-- Never leave work only on an uncommitted working copy at the end of a
-  session. Commit incomplete work on the working branch with "WIP" in the
-  message, never on the main branch, and ask the owner to authorize a push.
+- Pushes, merges and commits follow rules 16 and 17 in CLAUDE.md.
+- Commit documentation changes together with the code changes they describe,
+  and batch documentation-only changes, since each push can use review time
+  and CI resources.
+- Incomplete work is committed on the working branch with "WIP" in the
+  message, never on the main branch.
 - Keep the documentation honest about what is complete, incomplete and
   unverified.
 
@@ -183,12 +186,14 @@ A milestone is complete only when all of these are true:
 
 - [ ] Its functionality works and meets the requirements it covers.
 - [ ] Its tests exist, the full test suite passes, and `docs/TESTING.md`
-      reflects them.
+      reflects them. (For a documentation-only milestone such as project
+      foundation: the documentation checks pass, and the report says no
+      tests exist yet.)
 - [ ] All documentation affected by the change is updated and accurate.
 - [ ] No planned functionality is described as though it exists.
 - [ ] Significant bugs and their resolutions are in `docs/DEVELOPMENT_LOG.md`.
-- [ ] Its educational chapter is written, covers all nine required sections,
-      and is linked from `docs/learning/README.md`.
+- [ ] Its short educational chapter is written (see
+      [LEARNING.md](LEARNING.md)) and linked from `docs/learning/README.md`.
 - [ ] New terms are in `docs/GLOSSARY.md`.
 - [ ] `ROADMAP.md` and the `README.md` status are updated.
 - [ ] Every documentation link has been verified.
@@ -200,15 +205,28 @@ without becoming essential to it.
 
 ### Reversibility and architectural simplicity
 
-- Keep supplemental features modular, and removable without destabilizing
-  core functionality.
-- Separate presentation, behaviour and data storage wherever practical.
+Rule 22 in CLAUDE.md applies. In addition:
+
 - Prefer localized implementations and meaningful, self-contained commits.
 - Before implementing a feature, consider what it would cost to simplify or
   remove it later.
 - Challenge unnecessary coupling between unrelated parts of the system.
-- Avoid speculative abstractions, elaborate plugin architectures and
-  unnecessary feature flags.
+
+### Product discipline
+
+- Define acceptance criteria before implementing, and stop refining once
+  they are met. Further ideas become proposals, not extra work.
+- Priority order: critical safety (including data integrity), essential
+  functionality, necessary usability, then discretionary polish.
+- Challenge pre-MVP scope firmly. Desirable secondary features are deferred
+  by default.
+- Count the whole cost: development, testing, maintenance and resources
+  (for example AI usage, CI minutes and the owner's review time).
+- Respect the owner's purpose for the project, which may include enjoyment,
+  creative exploration and learning, not only delivery or commercialization.
+- Keep giving constructive technical disagreement when an idea adds
+  unnecessary complexity, risk or cost, without interrupting the owner for
+  routine, reversible decisions.
 
 ### Prioritization
 

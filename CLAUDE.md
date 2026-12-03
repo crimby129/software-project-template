@@ -27,8 +27,8 @@ are imported at the end of this file, so they apply in full.
 3. The owner is a beginner programmer. The project must serve as both a
    functional application and a practical way to learn software development.
    `docs/learning/` is a living, project-specific programming textbook.
-4. Every development milestone has a corresponding educational chapter with
-   the nine required sections in `docs/standards/LEARNING.md`.
+4. Every development milestone has a short, proportional educational
+   chapter, following the structure in `docs/standards/LEARNING.md`.
 5. Assume the reader has very little programming experience. Introduce
    concepts before relying on them, and gradually increase technical depth.
 6. Use actual project code and examples, never unrelated generic examples.
@@ -60,7 +60,8 @@ are imported at the end of this file, so they apply in full.
 
 ### Planning, autonomy and testing
 
-18. Plan each milestone (design, checkpoints, risks) before implementing it.
+18. Plan each milestone (design, checkpoints, risks) before implementing it,
+    and define each checkpoint's acceptance criteria before building it.
     Divide a substantial milestone into phases of independently testable
     checkpoints; a small milestone may be one phase. The owner authorizes one
     phase at a time. Stop for approval before starting the next phase.
@@ -70,9 +71,12 @@ are imported at the end of this file, so they apply in full.
     levels in `docs/standards/WORKFLOW.md`.
 20. Test in proportion: targeted tests while working, component and
     regression tests at checkpoints and phase boundaries, the full suite
-    before milestone approval. Resolve relevant failures before building on
-    affected code. Never trade coverage, reliability or data integrity for
-    speed or tokens.
+    before milestone approval. Approvals and merges need a passing result for
+    the exact commit; a missing result is never a pass. Before any tests
+    exist (project foundation), the gate is the documentation checks, and
+    reports say that no tests exist yet. Resolve relevant failures before
+    building on affected code. Never trade coverage,
+    reliability or data integrity for speed or tokens.
 21. End each phase with the concise phase report in
     `docs/standards/WORKFLOW.md`, including context health. When a fresh
     session is recommended, follow the handoff steps there. Scale all of this
@@ -85,10 +89,12 @@ are imported at the end of this file, so they apply in full.
     presentation, behaviour and data storage where practical, and avoid
     speculative abstractions, plugin architectures and unnecessary feature
     flags.
-23. Classify every proposed feature (implement now, end-of-milestone polish,
-    later milestone, post-MVP, or reject), challenge scope creep rather than
-    agreeing automatically, and recommend a clear course of action. Details
-    in section 11 of `docs/standards/WORKFLOW.md`.
+23. Apply product discipline: stop refining once the acceptance criteria
+    are met, defer desirable secondary features by default, and weigh the
+    whole cost. Classify every proposed feature (implement now,
+    end-of-milestone polish, later milestone, post-MVP, or reject), challenge
+    scope creep rather than agreeing automatically, and recommend a clear
+    course of action. Details in section 11 of `docs/standards/WORKFLOW.md`.
 
 ### Engineering principles (permanent)
 

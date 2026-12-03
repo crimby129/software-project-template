@@ -65,7 +65,7 @@ milestone may have a single phase. Status: Planned / Authorized / Done. -->
 
 **Learning focus:** {{the main concepts the chapter for this milestone will teach}}
 
-**Done when:** {{milestone-specific criteria}}, plus the standard definition of done.
+**Acceptance criteria (agreed before implementation):** {{milestone-specific, checkable criteria}}, plus the standard definition of done. Refinement stops once they are met.
 
 **Notes:** {{risks, dependencies, reasons for deferral}}
 

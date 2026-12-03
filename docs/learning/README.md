@@ -25,8 +25,8 @@ assume what came before and go deeper.
 1. Read the chapters in order. Each one builds on the previous chapters.
 2. Keep the source code open beside the chapter and follow the file links.
 3. Look up unfamiliar terms in the [glossary](../GLOSSARY.md).
-4. Try the exercises at the end of each chapter. They are optional, but they
-   are the fastest way to learn.
+4. Try any exercises a chapter offers. They are optional, but they are the
+   fastest way to learn.
 5. When something breaks, check the [development log](../DEVELOPMENT_LOG.md)
    to see how similar problems were solved.
 
