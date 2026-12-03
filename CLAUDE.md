@@ -90,6 +90,38 @@ are imported at the end of this file, so they apply in full.
     agreeing automatically, and recommend a clear course of action. Details
     in section 11 of `docs/standards/WORKFLOW.md`.
 
+### Engineering principles (permanent)
+
+24. **Failure-aware engineering.** Evaluate every architectural trade-off
+    for its consequences under failure, interruption, concurrency and
+    unexpected user behavior (for example, a crash or power loss mid-save,
+    a lost connection, two sessions changing the same data, or input the
+    design did not anticipate).
+    - Establish safeguards and regression tests in proportion to the
+      consequences of failure. Anything that could lose, corrupt or
+      misreport the user's data gets the strongest protection and tests
+      that reproduce the failure.
+    - Prioritize data integrity and critical functionality over
+      performance, convenience and implementation speed.
+    - When complete safety cannot be guaranteed, fail conservatively,
+      preserve recoverable data (never overwrite or delete the only copy)
+      and communicate limitations to the user accurately.
+    - Avoid unnecessary defensive complexity for low-risk, reversible
+      operations.
+25. **Platform independence.** Separate core application behavior from
+    platform-specific implementations.
+    - Platform limitations and their workarounds (for example, those of a
+      browser) must not become permanent dependencies of core application
+      logic.
+    - Separate storage, file access, concurrency and other platform-specific
+      mechanisms from the core where practical, behind clear boundaries.
+    - Future platform implementations (for example, desktop or mobile)
+      should be able to reuse the core logic while adapting
+      platform-specific safeguards.
+    - Do not prematurely build abstractions or infrastructure for platforms
+      that are not currently supported. Record the supported platforms and
+      their priorities in `REQUIREMENTS.md` or `ROADMAP.md`.
+
 ## Document map
 
 | Document | Purpose |
