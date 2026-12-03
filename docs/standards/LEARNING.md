@@ -16,22 +16,19 @@ match the current code: when the code changes, update the chapter.
 
 ## 3. One chapter per milestone
 
-Each development milestone has a corresponding chapter covering all of the
-following, in this order:
+Each development milestone has one short chapter. It covers, where relevant:
 
-1. What we are building and why.
-2. Foundational programming concepts needed to understand it.
-3. How those concepts are applied in our actual codebase.
-4. Walkthroughs of important code sections.
-5. Architectural decisions, alternatives and tradeoffs.
-6. Common mistakes, potential bugs and debugging techniques.
-7. How the functionality is tested.
-8. Optional beginner-friendly exercises.
-9. Definitions of newly introduced technical terminology.
+1. What changed: what was built and why it matters to the user.
+2. How it works: the key ideas, introduced before they are used, and where
+   they are in the code (files and functions).
+3. Why it was done that way: the decisions and the alternatives considered.
+4. Real problems hit and how they were found and solved (never invented).
+5. How it was tested.
+6. New terms.
 
-All nine sections must be present. Their length follows the complexity of the
-milestone (see the proportion rules in [DOCUMENTATION.md](DOCUMENTATION.md)).
-A section may be brief, or state "Not applicable" with a reason.
+Leave out what doesn't apply, and keep each chapter proportional to its
+milestone (see the proportion rules in [DOCUMENTATION.md](DOCUMENTATION.md));
+short is fine. Optional exercises may be added where they genuinely help.
 
 Start from [`docs/learning/CHAPTER_TEMPLATE.md`](../learning/CHAPTER_TEMPLATE.md).
 
@@ -50,7 +47,7 @@ To avoid duplication, each topic has one home:
 
 | Topic | Chapter does | Owned by |
 | --- | --- | --- |
-| Terminology | Short definition at first use, plus section 9 | `docs/GLOSSARY.md` (full definition) |
+| Terminology | Short definition at first use, plus its new-terms list | `docs/GLOSSARY.md` (full definition) |
 | Decisions | Explains them for a learner | `docs/ARCHITECTURE.md` decision record |
 | Bugs that occurred | Teaches the lesson and debugging technique | `docs/DEVELOPMENT_LOG.md` (factual record) |
 | Tests | Explains how the tests work | `docs/TESTING.md` (strategy and commands) |

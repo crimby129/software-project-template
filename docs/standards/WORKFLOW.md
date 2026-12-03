@@ -81,6 +81,12 @@ Rule 19 in CLAUDE.md applies. In addition:
   merged. If it cannot run, the approval waits and reports say "not yet
   verified"; a missing or skipped result is never a pass. A test that fails
   and then passes on retry in data-integrity code is investigated first.
+- **Before any tests exist.** During project foundation, or any other
+  documentation-only stage before code and tests exist, the gate is the
+  documentation checks in [DOCUMENTATION.md](DOCUMENTATION.md#5-links-and-verification)
+  (for example, every link and anchor resolves and no template markers
+  remain in finished sections), run on the exact commit. Reports say
+  plainly that no automated tests exist yet; never describe tests as passed.
 - **Resource-aware testing.** Run checks where they cost least while still
   giving trustworthy evidence (for example, everyday runs locally or in a
   development workspace, and limited or paid hosted CI minutes at the gates).
@@ -180,12 +186,14 @@ A milestone is complete only when all of these are true:
 
 - [ ] Its functionality works and meets the requirements it covers.
 - [ ] Its tests exist, the full test suite passes, and `docs/TESTING.md`
-      reflects them.
+      reflects them. (For a documentation-only milestone such as project
+      foundation: the documentation checks pass, and the report says no
+      tests exist yet.)
 - [ ] All documentation affected by the change is updated and accurate.
 - [ ] No planned functionality is described as though it exists.
 - [ ] Significant bugs and their resolutions are in `docs/DEVELOPMENT_LOG.md`.
-- [ ] Its educational chapter is written, covers all nine required sections,
-      and is linked from `docs/learning/README.md`.
+- [ ] Its short educational chapter is written (see
+      [LEARNING.md](LEARNING.md)) and linked from `docs/learning/README.md`.
 - [ ] New terms are in `docs/GLOSSARY.md`.
 - [ ] `ROADMAP.md` and the `README.md` status are updated.
 - [ ] Every documentation link has been verified.

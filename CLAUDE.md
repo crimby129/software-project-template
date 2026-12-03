@@ -27,8 +27,8 @@ are imported at the end of this file, so they apply in full.
 3. The owner is a beginner programmer. The project must serve as both a
    functional application and a practical way to learn software development.
    `docs/learning/` is a living, project-specific programming textbook.
-4. Every development milestone has a corresponding educational chapter with
-   the nine required sections in `docs/standards/LEARNING.md`.
+4. Every development milestone has a short, proportional educational
+   chapter, following the structure in `docs/standards/LEARNING.md`.
 5. Assume the reader has very little programming experience. Introduce
    concepts before relying on them, and gradually increase technical depth.
 6. Use actual project code and examples, never unrelated generic examples.
@@ -72,8 +72,10 @@ are imported at the end of this file, so they apply in full.
 20. Test in proportion: targeted tests while working, component and
     regression tests at checkpoints and phase boundaries, the full suite
     before milestone approval. Approvals and merges need a passing result for
-    the exact commit; a missing result is never a pass. Resolve relevant
-    failures before building on affected code. Never trade coverage,
+    the exact commit; a missing result is never a pass. Before any tests
+    exist (project foundation), the gate is the documentation checks, and
+    reports say that no tests exist yet. Resolve relevant failures before
+    building on affected code. Never trade coverage,
     reliability or data integrity for speed or tokens.
 21. End each phase with the concise phase report in
     `docs/standards/WORKFLOW.md`, including context health. When a fresh
