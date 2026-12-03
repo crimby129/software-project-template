@@ -22,15 +22,11 @@ The main `README.md` must link to every one of these documents.
 
 ## 2. Keeping documentation accurate
 
-- Update the relevant documentation whenever the implementation changes, in
-  the same change as the code, not later.
-- Documentation accuracy is part of the completion criteria for every
-  milestone (see the definition of done in [WORKFLOW.md](WORKFLOW.md)).
-- Never document planned functionality as though it already exists. Use the
-  status labels in `ROADMAP.md` (Planned, In progress, Done) and label
-  anything not yet built as planned or proposed.
-- When code and documentation disagree, treat it as a defect. Find out which
-  one is wrong and fix it.
+Rules 11, 14 and 15 in CLAUDE.md apply: update documentation in the same
+change as the code, treat accuracy as part of done, and label anything not
+yet built as planned or proposed (using the status labels in `ROADMAP.md`).
+When code and documentation disagree, treat it as a defect: find out which
+one is wrong and fix it.
 
 ### What to update when
 
@@ -50,17 +46,23 @@ The main `README.md` must link to every one of these documents.
 
 - Avoid redundant explanations and unnecessary documentation. Say each thing
   once, in the document that owns the topic, and link to it elsewhere.
+- Consolidate instead of adding: when a new rule overlaps an existing one,
+  merge them rather than adding another.
 - Keep documentation proportional to the complexity of each milestone. A
-  small milestone gets short documentation.
+  small milestone gets short documentation. Stop when a document serves its
+  purpose.
+- Record decisions, not activity. Git history is the record of routine and
+  trivial changes; the development log takes significant work, decisions and
+  bugs, and test results are recorded at approval gates.
+- Batch non-urgent documentation updates with the next meaningful commit.
+- Don't create new documents without a compelling reason.
 - Delete template sections that do not apply rather than leaving them empty.
 
 ## 4. Separation from code
 
-- Keep educational documentation separate from production code. Teaching
-  material lives in `docs/learning/`, not in source comments.
-- Source code uses professional, meaningful comments: explain intent, reasons
-  and non-obvious behavior. Do not narrate what the code plainly does, and
-  do not write tutorials in comments.
+Rules 9 and 10 in CLAUDE.md apply: teaching material lives in
+`docs/learning/`, and source comments explain intent, reasons and
+non-obvious behavior without narrating the code or teaching.
 
 ## 5. Links and verification
 
