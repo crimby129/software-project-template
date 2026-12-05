@@ -96,7 +96,9 @@
 
 ## 9. Known limitations and technical debt
 
-<!-- TEMPLATE: Limitations the design accepts. Agreed improvements that are
+<!-- TEMPLATE: Limitations the design accepts, including any the owner has
+     explicitly accepted (docs/standards/WORKFLOW.md section 3, defects and
+     blocking findings). Agreed improvements that are
      scheduled for later are tracked under Deferred improvements in
      ROADMAP.md: link there rather than repeating them. -->
 

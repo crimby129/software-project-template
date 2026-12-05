@@ -53,7 +53,7 @@ phase); check the [definition of done](#10-definition-of-done), then mark it
   next one.
 - Authorizing a phase does not authorize changes to established requirements
   or decisions ([section 5](#5-preserving-established-decisions)), a major
-  architectural change ([section 3](#3-working-within-a-phase)) or a push
+  change ([section 3](#improvements-found-while-working)) or a push
   ([section 7](#7-branches-commits-and-pushes)), unless the owner says so.
 
 ## 3. Working within a phase
@@ -68,34 +68,70 @@ Rule 19 in CLAUDE.md applies. In addition:
   ([section 8](#8-escalation)).
 - Prefer meaningful stopping points over time limits. Keep autonomous periods
   reasonably short by keeping phases small.
-- **Reuse first.** Before writing a new function, module or dependency, look
-  for existing project code, or a library the project already uses, that
-  does the job, and reuse or extend it. Introduce a new implementation only
-  when reuse would be wrong or more complicated, and say why.
+- **Reuse first, in proportion.** Before writing a new function, module or
+  dependency, check for existing project code, or a library the project
+  already uses, that does the job, and reuse or extend it. Spend effort on
+  the check in proportion to what would be written. Don't force a shared
+  abstraction on code that is only similar by coincidence, or couple
+  unrelated parts of the system to reuse a few lines (rule 22).
 
 ### Improvements found while working
 
-Work often reveals code that could be better. Handle it by size:
+Work often reveals code that could be better. Handle discretionary
+improvements by size. Defects are not improvements: see
+[Defects and blocking findings](#defects-and-blocking-findings).
 
 | Size | What it looks like | How to handle it |
 | --- | --- | --- |
 | Minor | Directly relevant to the code being changed, low risk, no change in behavior, covered by the tests already being run (for example, a misleading name, a duplicated line, an unclear condition in a function being edited) | Do it as part of the normal work, without asking |
 | Moderate | Reaches beyond the current change or needs its own tests (for example, restructuring a module or consolidating duplicated code across files); also any nonessential cosmetic change, whatever its size | Don't do it now. Propose it, classify it ([section 11](#11-feature-design-and-scope-control)), and record it if deferred |
-| Major (architectural) | Changes the system's structure, a component boundary, how data is stored, or a recorded decision | Never part of routine work. Write a justification (the problem, alternatives, risks, effect on data, migration and rollback), plan it as in [section 2](#2-milestone-planning-and-phases), add a Proposed entry to the decision record, and get the owner's explicit approval before starting. If one becomes necessary mid-phase, it is a High escalation ([section 8](#8-escalation)) |
+| Major | Judged by its consequences: hard to reverse, or alters a recorded decision, stored data or a persistent format, an interface other code or users rely on, or a security boundary. Restructuring internals behind a stable interface, with tests, is Moderate even when it crosses modules | Never part of routine work. Write a justification in proportion to the risk (the problem, alternatives and risks; migration and rollback only where data or formats are affected), plan it as in [section 2](#2-milestone-planning-and-phases), add a Proposed entry to the decision record, and get the owner's explicit approval before starting. If one becomes necessary mid-phase, it is a High escalation ([section 8](#8-escalation)) |
+
+### Defects and blocking findings
+
+A defect is a requirement or acceptance criterion that is not met, or a
+reliability, security or data-integrity problem. Defects are corrected; they
+are not classified for deferral like improvements.
+
+- A **blocking finding** is a defect that fails an acceptance criterion or
+  is rated High ([section 8](#8-escalation)). It blocks approval of the
+  functionality it affects until it is corrected and verified.
+- A serious security vulnerability or data-integrity defect is always
+  corrected. It cannot be accepted as a limitation.
+- The owner may explicitly accept any other limitation when its
+  consequences are understood, it is consistent with the approved
+  requirements, and it is recorded under known limitations in
+  `docs/ARCHITECTURE.md`. An unrecorded acceptance does not count.
+- Corrective work still follows the rules for its size and the escalation
+  levels: a correction that needs a major change is planned and authorized
+  like any other.
 
 ## 4. Testing during development
 
 | When | Run |
 | --- | --- |
 | During routine implementation | Targeted tests for the code being changed |
-| At a checkpoint and at the end of a phase | The affected component's tests and relevant regression tests |
-| Before milestone approval, and after any significant or risky change | The full test suite |
+| At a checkpoint and at phase approval | The affected component's tests and relevant regression tests |
+| Before milestone approval, before every merge into the main branch, and after any significant or risky change | The full test suite |
 
-- **Verification gates.** Phase and milestone approval, and every merge,
-  need a passing run of the full suite on the exact commit being approved or
-  merged. If it cannot run, the approval waits and reports say "not yet
-  verified"; a missing or skipped result is never a pass. A test that fails
-  and then passes on retry in data-integrity code is investigated first.
+- **Verification gates.** Each gate in the table needs a passing result for
+  the exact code being approved or merged. If it cannot run, the approval
+  waits and reports say "not yet verified"; a missing, failed or skipped
+  result is never a pass. A test that fails and then passes on retry in
+  data-integrity code is investigated first.
+- **Reusing results.** A passing result from an earlier commit may stand for
+  a later one only when an objective comparison shows that every relevant
+  verification input is unchanged: application source, tests, dependencies
+  and lockfiles, build and workflow configuration, and relevant
+  environmental conditions (for example, the runtime version). Each project
+  chooses the mechanism (fingerprints, hashes or another reliable
+  comparison) and documents it in `docs/TESTING.md`. If equivalence cannot
+  be established, rerun the appropriate verification. Documentation changes
+  still get their documentation checks. Reports say which results were
+  reused and from which commit; reused evidence is never described as a new
+  run.
+- **Exclusions.** A test intentionally left out of a run is named in the
+  report with its reason, and is never counted as passing.
 - **Before any tests exist.** During project foundation, or any other
   documentation-only stage before code and tests exist, the gate is the
   documentation checks in [DOCUMENTATION.md](DOCUMENTATION.md#5-links-and-verification)
@@ -174,7 +210,7 @@ At the end of each phase, give the owner a concise report (in the
 conversation, not as a file) covering:
 
 1. Completed functionality.
-2. Test results actually obtained.
+2. Test results actually obtained, saying which were reused.
 3. Outstanding work and known limitations.
 4. Significant technical concerns, including review findings not fixed in
    the phase.
@@ -209,8 +245,11 @@ A milestone is complete only when all of these are true:
       tests exist yet.)
 - [ ] All documentation affected by the change is updated and accurate.
 - [ ] No planned functionality is described as though it exists.
-- [ ] Its changes have been reviewed ([section 12](#12-code-quality-review-and-audits))
-      and every finding is fixed or classified.
+- [ ] Its changes have been reviewed, including an independent review or
+      the owner's recorded waiver ([section 12](#12-code-quality-review-and-audits)).
+      No blocking finding is unresolved
+      ([section 3](#defects-and-blocking-findings)), and every other finding
+      is fixed or classified.
 - [ ] Every improvement agreed for deferral during the milestone is
       recorded under Deferred improvements in `ROADMAP.md`.
 - [ ] Significant bugs and their resolutions are in `docs/DEVELOPMENT_LOG.md`.
@@ -255,7 +294,7 @@ Rule 22 in CLAUDE.md applies. In addition:
 ### Prioritization
 
 Classify every proposed feature or improvement (including review and audit
-findings) confidently as one of:
+findings that are not defects) confidently as one of:
 
 | Class | Meaning |
 | --- | --- |
@@ -283,23 +322,49 @@ clever code that is harder to read, test or debug is not an improvement.
 Optimize performance when there is evidence that it matters, but don't
 choose a design that is known to perform badly at the expected data sizes.
 
+### Roles
+
+| Role | Responsibility |
+| --- | --- |
+| Owner | Decides scope and priorities, and accepts the product: does it do what was wanted? |
+| Implementer | Builds the change and reviews it at each checkpoint |
+| Independent reviewer | Verifies the work technically; any person, tool or separate session that did not write the code |
+
+Any role can be filled by a person or by an AI tool from any provider.
+Technical review and owner acceptance are separate: a passing review is not
+acceptance, and acceptance is not technical verification. They may run at
+the same time when they concern the same commit.
+
 ### Code review
 
-Every change is reviewed before it is merged. The author, including an AI
-assistant, reviews the whole diff at each checkpoint before reporting it,
-and the owner reviews the pull request. Review against this checklist:
+- The implementer reviews the whole diff at each checkpoint before
+  reporting it.
+- An **independent review** is required at milestone approval and for
+  consequential changes: a major change
+  ([section 3](#improvements-found-while-working)), and changes affecting
+  security, stored data or data integrity. The owner may ask for one at any
+  other time.
+- The reviewer inspects the actual repository, not a summary: the commit
+  identity (hash) under review, the relevant diff and the available test
+  evidence. The reviewer advises; only the owner approves or merges.
+- If no independent reviewer is available, the owner may waive the review
+  explicitly. Record the waiver in the development log work entry.
+
+Review against this checklist:
 
 | Area | Questions |
 | --- | --- |
 | Correctness | Does it meet the acceptance criteria? Does it handle failure, interruption and unexpected input (rule 24)? Do tests cover it? |
+| Security | Where applicable: no secrets in code, logs or history; sensitive data protected; untrusted input validated; new dependencies necessary, maintained and free of known vulnerabilities; permissions and authorization boundaries respected |
 | Reuse and duplication | Does existing code already do this? Is logic repeated that should be shared? |
 | Unnecessary complexity | Is this the simplest design that meets the criteria? Any speculative abstractions, flags or unused generality (rule 22)? |
 | Performance | Is it reasonable at the expected data sizes? Any needless repeated work? Is each optimization justified by evidence? |
 | Dead code | Any unused functions, variables, imports or files, commented-out code, or stale configuration? |
 | Maintainability | Is it readable, well named, commented as rule 10 requires, testable and consistent with project conventions? Is the documentation updated? |
 
-Handle findings by size ([section 3](#improvements-found-while-working)):
-fix minor ones in the same change; classify the rest
+Correct defects ([section 3](#defects-and-blocking-findings)). Handle other
+findings by size ([section 3](#improvements-found-while-working)): fix minor
+ones in the same change; classify the rest
 ([section 11](#11-feature-design-and-scope-control)). Rate their severity
 with the escalation levels in [section 8](#8-escalation).
 
@@ -310,9 +375,14 @@ problems that build up between changes: duplication across modules, dead
 code, drift from the architecture, outdated dependencies, gaps in tests,
 and documentation that no longer matches the code.
 
-- **When.** Schedule audits in `ROADMAP.md`: by default at the end of every
-  third milestone, before a major architectural change, and whenever the
-  owner asks. There is nothing to audit during project foundation.
+- **When.** By default, consider an audit at the end of every third
+  milestone and before a major change, and run one whenever the owner asks.
+  These are points to decide, not mandatory exhaustive reviews. There is
+  nothing to audit during project foundation.
+- **Scope.** Set the scope from the size of the codebase, what has changed
+  since the last audit, risk and earlier coverage. Don't re-examine
+  unchanged, previously reviewed code without a reason. Record the decision
+  (the scope, or why no audit was needed) on the audit line in `ROADMAP.md`.
 - **Read-only.** An audit changes no code. It produces findings.
 - **Classify each finding** before anything is implemented:
 
@@ -321,7 +391,8 @@ and documentation that no longer matches the code.
   | Severity | Low, Moderate or High ([section 8](#8-escalation)) |
   | Benefit | Low, Medium or High: what fixing it gains in reliability, maintainability, performance or clarity |
   | Regression risk | Low, Medium or High: the chance that fixing it breaks working behavior, given the current test coverage |
-  | Recommendation | A class from [section 11](#prioritization) |
+  | Effort | Small, Medium or Large: a rough size, never a time estimate |
+  | Recommendation | Correct (a defect, [section 3](#defects-and-blocking-findings)) or a class from [section 11](#prioritization) |
 
 - **Report** the findings to the owner in plain language, as a table with a
   recommendation. Raise a High finding that puts data or security at risk at

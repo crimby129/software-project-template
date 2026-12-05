@@ -71,19 +71,24 @@ milestone may have a single phase. Status: Planned / Authorized / Done. -->
 
 ## Deferred improvements
 
-<!-- TEMPLATE: Every improvement the owner has agreed to defer: review and
-     audit findings, moderate refactoring and nonessential cosmetic changes
-     (see docs/standards/WORKFLOW.md sections 3, 11 and 12). Add a row as
-     soon as a deferral is agreed, and no later than the close of the
-     milestone it came up in. When an item is done or rejected, remove its
-     row and note it in the development log. -->
+<!-- TEMPLATE: The project's single backlog of improvements the owner has
+     agreed to defer: review and audit findings, moderate refactoring and
+     nonessential cosmetic changes (see docs/standards/WORKFLOW.md sections
+     3, 11 and 12). Defects are corrected, not listed here. Record
+     actionable items with a practical benefit, and group related findings
+     into one row. Trivial observations are fixed or dropped, not recorded.
+     Add a row as soon as a deferral is agreed, and no later than the close
+     of the milestone it came up in. When an item is done or rejected,
+     remove its row and note it in the development log.
+     Assessment: Severity (Low/Moderate/High), Benefit and Regression risk
+     (Low/Medium/High), Effort (S/M/L). -->
 
-**Codebase audits:** {{schedule, by default every third milestone}}. Last
-audit: {{YYYY-MM-DD, or "none yet"}}.
+**Codebase audits:** considered by default every third milestone. Last
+audit: {{YYYY-MM-DD and scope, or "none yet"}}.
 
-| ID | Improvement and reason | Source | Severity | Benefit | Regression risk | Target |
-| --- | --- | --- | --- | --- | --- | --- |
-| DI-001 | {{what, and why it was deferred}} | {{M# review, or audit YYYY-MM-DD}} | {{Low}} | {{Medium}} | {{Low}} | {{M#, end-of-milestone polish or post-MVP}} |
+| ID | Improvement and reason | Source | Assessment | Target |
+| --- | --- | --- | --- | --- |
+| DI-001 | {{what, and why it was deferred}} | {{M# review, or audit YYYY-MM-DD}} | {{Severity Low · Benefit Medium · Risk Low · Effort S}} | {{M#, end-of-milestone polish or post-MVP}} |
 
 ## Future ideas
 

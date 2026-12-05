@@ -30,6 +30,10 @@
 
 **Expected result:** {{what a passing run looks like}}
 
+**Reusing results:** {{how the project shows that verification inputs are
+unchanged (fingerprint, hash or other comparison), or "Not used: every gate
+reruns"}}.
+
 Which tests to run at each stage of development (targeted, checkpoint,
 full suite) is set in
 [WORKFLOW.md section 4](standards/WORKFLOW.md#4-testing-during-development).
