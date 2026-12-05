@@ -91,7 +91,15 @@ improvements by size. Defects are not improvements: see
 
 A defect is a requirement or acceptance criterion that is not met, or a
 reliability, security or data-integrity problem. Defects are corrected; they
-are not classified for deferral like improvements.
+are not classified for deferral, and the size table above does not apply to
+them.
+
+- **Routine corrections** within the authorized scope (for example, fixing a
+  failing test or a bug in the code being built) proceed without asking,
+  like any other work in the phase.
+- **Consequential corrections**, those that need a major change, go beyond
+  the authorized scope, or address a High finding, follow the escalation
+  levels ([section 8](#8-escalation)) and need the owner's approval.
 
 - A **blocking finding** is a defect that fails an acceptance criterion or
   is rated High ([section 8](#8-escalation)). It blocks approval of the
@@ -102,9 +110,6 @@ are not classified for deferral like improvements.
   consequences are understood, it is consistent with the approved
   requirements, and it is recorded under known limitations in
   `docs/ARCHITECTURE.md`. An unrecorded acceptance does not count.
-- Corrective work still follows the rules for its size and the escalation
-  levels: a correction that needs a major change is planned and authorized
-  like any other.
 
 ## 4. Testing during development
 
@@ -330,8 +335,11 @@ choose a design that is known to perform badly at the expected data sizes.
 | Implementer | Builds the change and reviews it at each checkpoint |
 | Independent reviewer | Verifies the work technically; any person, tool or separate session that did not write the code |
 
-Any role can be filled by a person or by an AI tool from any provider.
-Technical review and owner acceptance are separate: a passing review is not
+The owner is a person and keeps final decision-making and authorization
+authority. Implementation and independent review may be done by people or
+by AI tools from any provider. An AI may act on authority the owner has
+delegated (for example, within an authorized phase), but it can never grant
+itself the owner's authorization. Technical review and owner acceptance are separate: a passing review is not
 acceptance, and acceptance is not technical verification. They may run at
 the same time when they concern the same commit.
 

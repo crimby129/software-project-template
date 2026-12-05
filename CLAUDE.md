@@ -153,7 +153,8 @@ are imported at the end of this file, so they apply in full.
 27. Review every change for correctness, security, duplication, unnecessary
     complexity, performance, dead code and maintainability. Get an
     independent technical review at milestone approval and for
-    consequential changes; it is separate from the owner's acceptance.
+    consequential changes, unless the owner explicitly waives it and the
+    waiver is recorded; it is separate from the owner's acceptance.
     Defects (unmet requirements, and reliability, security or data-integrity
     problems) are corrected, not deferred as improvements: a blocking
     finding blocks approval of the functionality it affects. Consider a
