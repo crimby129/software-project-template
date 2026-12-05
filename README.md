@@ -100,8 +100,10 @@ More detail: [docs/TESTING.md](docs/TESTING.md)
      section for a solo project with no outside contributors. -->
 
 Read [CLAUDE.md](CLAUDE.md) before making changes. Every change must keep the
-documentation accurate. See the definition of done in
-[docs/standards/WORKFLOW.md](docs/standards/WORKFLOW.md).
+documentation accurate. Changes are reviewed against the checklist in
+[section 12 of the workflow standards](docs/standards/WORKFLOW.md#12-code-quality-review-and-audits),
+and a milestone is finished only when it meets the
+[definition of done](docs/standards/WORKFLOW.md#10-definition-of-done).
 
 ## License
 

@@ -65,18 +65,32 @@ are imported at the end of this file, so they apply in full.
     Divide a substantial milestone into phases of independently testable
     checkpoints; a small milestone may be one phase. The owner authorizes one
     phase at a time. Stop for approval before starting the next phase.
-19. Within an authorized phase, handle routine checkpoints and reversible
-    technical decisions without asking. If a checkpoint grows substantially,
-    reassess the plan before continuing. Raise concerns using the escalation
-    levels in `docs/standards/WORKFLOW.md`.
-20. Test in proportion: targeted tests while working, component and
-    regression tests at checkpoints and phase boundaries, the full suite
-    before milestone approval. Approvals and merges need a passing result for
-    the exact commit; a missing result is never a pass. Before any tests
-    exist (project foundation), the gate is the documentation checks, and
-    reports say that no tests exist yet. Resolve relevant failures before
-    building on affected code. Never trade coverage,
-    reliability or data integrity for speed or tokens.
+19. Within an authorized phase, handle routine checkpoints, reversible
+    technical decisions, and minor, low-risk improvements directly relevant
+    to the code being changed, without asking. Defer nonessential cosmetic
+    improvements and moderate refactoring to an appropriate milestone. A
+    major change (one that is hard to reverse, or alters a recorded
+    decision, stored data, an interface others rely on or a security
+    boundary) needs a justification and plan in proportion to its risk, and
+    the owner's explicit approval, even within an authorized phase. If a
+    checkpoint grows substantially, reassess the plan before continuing.
+    Raise concerns using the escalation levels in
+    `docs/standards/WORKFLOW.md`. Details in section 3 there.
+20. Test in proportion: targeted tests while working; the affected
+    component's tests and relevant regression tests at checkpoints and
+    phase approval; the full suite before milestone approval, before every
+    merge into the main branch, and after any significant or risky change.
+    Each gate needs a passing result for the code being approved. A result
+    may be reused from an earlier commit only when an objective comparison
+    shows every relevant verification input is unchanged; otherwise rerun.
+    A missing, failed or unverified result is never a pass, reused evidence
+    is never presented as a new run, and an intentionally excluded test is
+    named with its reason. Details in section 4 of
+    `docs/standards/WORKFLOW.md`. Before any tests exist (project
+    foundation), the gate is the documentation checks, and reports say that
+    no tests exist yet. Resolve relevant failures before building on
+    affected code. Never trade coverage, reliability or data integrity for
+    speed or tokens.
 21. End each phase with the concise phase report in
     `docs/standards/WORKFLOW.md`, including context health. When a fresh
     session is recommended, follow the handoff steps there. Scale all of this
@@ -91,10 +105,13 @@ are imported at the end of this file, so they apply in full.
     flags.
 23. Apply product discipline: stop refining once the acceptance criteria
     are met, defer desirable secondary features by default, and weigh the
-    whole cost. Classify every proposed feature (implement now,
-    end-of-milestone polish, later milestone, post-MVP, or reject), challenge
-    scope creep rather than agreeing automatically, and recommend a clear
-    course of action. Details in section 11 of `docs/standards/WORKFLOW.md`.
+    whole cost. Classify every proposed feature or improvement (implement
+    now, end-of-milestone polish, later milestone, post-MVP, or reject).
+    Constructively challenge scope creep and unnecessary requests, including
+    the owner's own, rather than agreeing automatically, and recommend a
+    clear course of action. Record every agreed deferral in `ROADMAP.md`
+    before its milestone closes. Details in section 11 of
+    `docs/standards/WORKFLOW.md`.
 
 ### Engineering principles (permanent)
 
@@ -127,6 +144,24 @@ are imported at the end of this file, so they apply in full.
     - Do not prematurely build abstractions or infrastructure for platforms
       that are not currently supported. Record the supported platforms and
       their priorities in `REQUIREMENTS.md` or `ROADMAP.md`.
+
+### Code quality and review
+
+26. Look, in proportion, for existing code that can be reused or extended
+    before introducing a new implementation, without forcing abstractions or
+    coupling. Prefer reliability, readability and testability over brevity.
+27. Review every change for correctness, security, duplication, unnecessary
+    complexity, performance, dead code and maintainability. Get an
+    independent technical review at milestone approval and for
+    consequential changes, unless the owner explicitly waives it and the
+    waiver is recorded; it is separate from the owner's acceptance.
+    Defects (unmet requirements, and reliability, security or data-integrity
+    problems) are corrected, not deferred as improvements: a blocking
+    finding blocks approval of the functionality it affects. Consider a
+    proportionate codebase audit periodically, classify its findings by
+    severity, benefit, regression risk and effort, and implement them only
+    once the owner authorizes it. Details in sections 3 and 12 of
+    `docs/standards/WORKFLOW.md`.
 
 ## Document map
 

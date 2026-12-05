@@ -20,7 +20,7 @@
 
 **Milestone:** M# (phase P#, if any)
 **Summary:** What was done, in one or two sentences.
-**Verification:** Tests run and their results; anything incomplete or unverified.
+**Verification:** Tests run and their results (say which were reused, and from which commit); independent review, or the owner's waiver; anything incomplete or unverified.
 **Changes:** Files, components or documents affected.
 **Decisions:** Links to any new D-### entries in ARCHITECTURE.md.
 **Next steps:** What remains.
