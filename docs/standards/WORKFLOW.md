@@ -52,7 +52,8 @@ phase); check the [definition of done](#10-definition-of-done), then mark it
   at the end of each phase and wait for authorization before starting the
   next one.
 - Authorizing a phase does not authorize changes to established requirements
-  or decisions ([section 5](#5-preserving-established-decisions)) or a push
+  or decisions ([section 5](#5-preserving-established-decisions)), a major
+  architectural change ([section 3](#3-working-within-a-phase)) or a push
   ([section 7](#7-branches-commits-and-pushes)), unless the owner says so.
 
 ## 3. Working within a phase
@@ -67,6 +68,20 @@ Rule 19 in CLAUDE.md applies. In addition:
   ([section 8](#8-escalation)).
 - Prefer meaningful stopping points over time limits. Keep autonomous periods
   reasonably short by keeping phases small.
+- **Reuse first.** Before writing a new function, module or dependency, look
+  for existing project code, or a library the project already uses, that
+  does the job, and reuse or extend it. Introduce a new implementation only
+  when reuse would be wrong or more complicated, and say why.
+
+### Improvements found while working
+
+Work often reveals code that could be better. Handle it by size:
+
+| Size | What it looks like | How to handle it |
+| --- | --- | --- |
+| Minor | Directly relevant to the code being changed, low risk, no change in behavior, covered by the tests already being run (for example, a misleading name, a duplicated line, an unclear condition in a function being edited) | Do it as part of the normal work, without asking |
+| Moderate | Reaches beyond the current change or needs its own tests (for example, restructuring a module or consolidating duplicated code across files); also any nonessential cosmetic change, whatever its size | Don't do it now. Propose it, classify it ([section 11](#11-feature-design-and-scope-control)), and record it if deferred |
+| Major (architectural) | Changes the system's structure, a component boundary, how data is stored, or a recorded decision | Never part of routine work. Write a justification (the problem, alternatives, risks, effect on data, migration and rollback), plan it as in [section 2](#2-milestone-planning-and-phases), add a Proposed entry to the decision record, and get the owner's explicit approval before starting. If one becomes necessary mid-phase, it is a High escalation ([section 8](#8-escalation)) |
 
 ## 4. Testing during development
 
@@ -147,7 +162,9 @@ reason enough to escalate. Never claim to know exactly how much context
 remains unless that information is actually available.
 
 Consolidate Low concerns and progress into the phase report instead of
-interrupting the work.
+interrupting the work. Review and audit findings
+([section 12](#12-code-quality-review-and-audits)) use the same levels for
+their severity.
 
 ## 9. Phase reports and session handoff
 
@@ -159,7 +176,8 @@ conversation, not as a file) covering:
 1. Completed functionality.
 2. Test results actually obtained.
 3. Outstanding work and known limitations.
-4. Significant technical concerns.
+4. Significant technical concerns, including review findings not fixed in
+   the phase.
 5. Git branch, latest commit and whether it is pushed.
 6. Context health, and whether a fresh session would help.
 7. The recommended next phase.
@@ -191,6 +209,10 @@ A milestone is complete only when all of these are true:
       tests exist yet.)
 - [ ] All documentation affected by the change is updated and accurate.
 - [ ] No planned functionality is described as though it exists.
+- [ ] Its changes have been reviewed ([section 12](#12-code-quality-review-and-audits))
+      and every finding is fixed or classified.
+- [ ] Every improvement agreed for deferral during the milestone is
+      recorded under Deferred improvements in `ROADMAP.md`.
 - [ ] Significant bugs and their resolutions are in `docs/DEVELOPMENT_LOG.md`.
 - [ ] Its short educational chapter is written (see
       [LEARNING.md](LEARNING.md)) and linked from `docs/learning/README.md`.
@@ -215,7 +237,9 @@ Rule 22 in CLAUDE.md applies. In addition:
 ### Product discipline
 
 - Define acceptance criteria before implementing, and stop refining once
-  they are met. Further ideas become proposals, not extra work.
+  they are met. Further ideas become proposals, not extra work (minor
+  improvements, as defined in [section 3](#improvements-found-while-working),
+  are the exception).
 - Priority order: critical safety (including data integrity), essential
   functionality, necessary usability, then discretionary polish.
 - Challenge pre-MVP scope firmly. Desirable secondary features are deferred
@@ -224,13 +248,14 @@ Rule 22 in CLAUDE.md applies. In addition:
   (for example AI usage, CI minutes and the owner's review time).
 - Respect the owner's purpose for the project, which may include enjoyment,
   creative exploration and learning, not only delivery or commercialization.
-- Keep giving constructive technical disagreement when an idea adds
-  unnecessary complexity, risk or cost, without interrupting the owner for
-  routine, reversible decisions.
+- Keep giving constructive technical disagreement when an idea or request
+  adds unnecessary complexity, risk or cost, including requests from the
+  owner, without interrupting the owner for routine, reversible decisions.
 
 ### Prioritization
 
-Classify every proposed feature confidently as one of:
+Classify every proposed feature or improvement (including review and audit
+findings) confidently as one of:
 
 | Class | Meaning |
 | --- | --- |
@@ -245,3 +270,65 @@ reversibility and alignment with the project's original purpose. Challenge
 scope creep and unnecessary complexity rather than agreeing automatically,
 and recommend a clear course of action. The owner makes the final call;
 record it in `ROADMAP.md` (and `REQUIREMENTS.md` when a requirement changes).
+Record each agreed deferral under Deferred improvements in `ROADMAP.md` when
+it is agreed, and no later than the close of the milestone it came up in.
+
+## 12. Code quality, review and audits
+
+### Code quality
+
+Rule 26 in CLAUDE.md applies. Prefer clear names, small focused functions,
+explicit handling of failures and a structure that can be tested. Compact or
+clever code that is harder to read, test or debug is not an improvement.
+Optimize performance when there is evidence that it matters, but don't
+choose a design that is known to perform badly at the expected data sizes.
+
+### Code review
+
+Every change is reviewed before it is merged. The author, including an AI
+assistant, reviews the whole diff at each checkpoint before reporting it,
+and the owner reviews the pull request. Review against this checklist:
+
+| Area | Questions |
+| --- | --- |
+| Correctness | Does it meet the acceptance criteria? Does it handle failure, interruption and unexpected input (rule 24)? Do tests cover it? |
+| Reuse and duplication | Does existing code already do this? Is logic repeated that should be shared? |
+| Unnecessary complexity | Is this the simplest design that meets the criteria? Any speculative abstractions, flags or unused generality (rule 22)? |
+| Performance | Is it reasonable at the expected data sizes? Any needless repeated work? Is each optimization justified by evidence? |
+| Dead code | Any unused functions, variables, imports or files, commented-out code, or stale configuration? |
+| Maintainability | Is it readable, well named, commented as rule 10 requires, testable and consistent with project conventions? Is the documentation updated? |
+
+Handle findings by size ([section 3](#improvements-found-while-working)):
+fix minor ones in the same change; classify the rest
+([section 11](#11-feature-design-and-scope-control)). Rate their severity
+with the escalation levels in [section 8](#8-escalation).
+
+### Codebase audits
+
+A review looks at one change. An audit looks at the whole codebase for
+problems that build up between changes: duplication across modules, dead
+code, drift from the architecture, outdated dependencies, gaps in tests,
+and documentation that no longer matches the code.
+
+- **When.** Schedule audits in `ROADMAP.md`: by default at the end of every
+  third milestone, before a major architectural change, and whenever the
+  owner asks. There is nothing to audit during project foundation.
+- **Read-only.** An audit changes no code. It produces findings.
+- **Classify each finding** before anything is implemented:
+
+  | Field | Values |
+  | --- | --- |
+  | Severity | Low, Moderate or High ([section 8](#8-escalation)) |
+  | Benefit | Low, Medium or High: what fixing it gains in reliability, maintainability, performance or clarity |
+  | Regression risk | Low, Medium or High: the chance that fixing it breaks working behavior, given the current test coverage |
+  | Recommendation | A class from [section 11](#prioritization) |
+
+- **Report** the findings to the owner in plain language, as a table with a
+  recommendation. Raise a High finding that puts data or security at risk at
+  once, as section 8 requires.
+- **Authorization.** Fix nothing until the owner authorizes it. Authorized
+  fixes are planned as phases ([section 2](#2-milestone-planning-and-phases)),
+  adding tests that protect existing behavior before changing code where the
+  regression risk is not Low.
+- **Record** the audit as a work entry in `docs/DEVELOPMENT_LOG.md`, and every
+  agreed deferral in `ROADMAP.md`.

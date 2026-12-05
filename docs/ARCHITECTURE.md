@@ -96,4 +96,8 @@
 
 ## 9. Known limitations and technical debt
 
+<!-- TEMPLATE: Limitations the design accepts. Agreed improvements that are
+     scheduled for later are tracked under Deferred improvements in
+     ROADMAP.md: link there rather than repeating them. -->
+
 - {{limitation, and the plan to address it if any}}

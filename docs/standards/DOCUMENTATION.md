@@ -39,6 +39,7 @@ one is wrong and fix it.
 | A significant bug is diagnosed and fixed | `docs/DEVELOPMENT_LOG.md` bug entry |
 | A milestone starts or finishes | `ROADMAP.md` status, `README.md` status, development log entry |
 | A milestone is completed | Its chapter in `docs/learning/` and the table of contents |
+| An improvement is agreed for deferral, or a codebase audit is done | `ROADMAP.md` deferred improvements; a development log work entry for the audit |
 | A new technical term appears in the docs | `docs/GLOSSARY.md` |
 | Code covered by a chapter changes | That chapter (walkthroughs, links, excerpts) |
 

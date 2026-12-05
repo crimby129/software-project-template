@@ -69,6 +69,22 @@ milestone may have a single phase. Status: Planned / Authorized / Done. -->
 
 **Notes:** {{risks, dependencies, reasons for deferral}}
 
+## Deferred improvements
+
+<!-- TEMPLATE: Every improvement the owner has agreed to defer: review and
+     audit findings, moderate refactoring and nonessential cosmetic changes
+     (see docs/standards/WORKFLOW.md sections 3, 11 and 12). Add a row as
+     soon as a deferral is agreed, and no later than the close of the
+     milestone it came up in. When an item is done or rejected, remove its
+     row and note it in the development log. -->
+
+**Codebase audits:** {{schedule, by default every third milestone}}. Last
+audit: {{YYYY-MM-DD, or "none yet"}}.
+
+| ID | Improvement and reason | Source | Severity | Benefit | Regression risk | Target |
+| --- | --- | --- | --- | --- | --- | --- |
+| DI-001 | {{what, and why it was deferred}} | {{M# review, or audit YYYY-MM-DD}} | {{Low}} | {{Medium}} | {{Low}} | {{M#, end-of-milestone polish or post-MVP}} |
+
 ## Future ideas
 
 <!-- TEMPLATE: Ideas not yet committed to a milestone. Nothing here is
