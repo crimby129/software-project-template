@@ -8,6 +8,25 @@
 
 **Last updated:** {{YYYY-MM-DD}}
 
+## Current handoff
+
+<!-- TEMPLATE: Where the project stands now, for the next session or reviewer.
+     Replace the contents when each meaningful checkpoint closes; don't append
+     (git history keeps earlier handoffs). Keep it concise and link to details.
+     See "Checkpoint handoff and context management" in
+     docs/standards/WORKFLOW.md section 9. -->
+
+| Item | Current state |
+| --- | --- |
+| Checkpoint and date | {{M#, phase P#, checkpoint; YYYY-MM-DD}} |
+| Verified commit | {{branch, commit, pushed or not}} |
+| Approval status | {{built / independently reviewed / owner approved / merged}} |
+| Test results | {{results, or "no tests exist yet"}} |
+| Outstanding issues | {{issues, or "none known"}} |
+| Deferred checks | {{check, reason and when due, or "none"}} |
+| Approved decisions | {{links to decisions since the last handoff}} |
+| Next authorized action | {{action, and what is not authorized}} |
+
 ## Status legend
 
 | Status | Meaning |

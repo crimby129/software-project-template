@@ -226,18 +226,56 @@ conversation, not as a file) covering:
 The durable facts go into the documents that own them: a work entry in
 `docs/DEVELOPMENT_LOG.md` and phase status in `ROADMAP.md`.
 
-### Session handoff
+### Checkpoint handoff and context management
 
-When a fresh session is recommended:
+Prepare a handoff when each meaningful checkpoint closes, and whenever a
+fresh session is recommended ([section 8](#8-escalation)). A checkpoint is
+meaningful when it ends a phase or milestone, stops for the owner's review
+or approval, or is a natural point for another session to take over. Routine
+checkpoints inside a phase don't need one.
 
-1. Run the appropriate tests and state what is unverified.
-2. Update the affected documentation, commit, and ask the owner to authorize
-   a push.
-3. Give a short, copy-and-paste handoff prompt naming the branch, latest
-   commit, outstanding issues, relevant files and the next assignment. Point
-   to the documents instead of repeating them.
+1. **Verify.** Run the appropriate tests, including any the gate requires
+   ([section 4](#4-testing-during-development)), and state what is unverified.
+2. **Record.** Update the affected documentation and replace the contents of
+   the **Current handoff** section in `ROADMAP.md`. Keep it concise, and link
+   to the documents that own the details instead of repeating them. It
+   covers:
 
-Do not keep separate session logs. The repository is the source of truth.
+   | Item | What to record |
+   | --- | --- |
+   | Verified commit | The branch and the exact commit the results belong to, whether it is pushed, and whether later commits change only documentation |
+   | Approval status | What is built, independently reviewed, approved by the owner and merged, each stated separately |
+   | Test results | Results actually obtained, including failures, exclusions and reused results |
+   | Outstanding issues | Open defects, review findings and known limitations |
+   | Deferred checks | Verification still owed, with the reason and when it is due |
+   | Approved decisions | Decisions made since the last handoff, linked to where they are recorded |
+   | Next authorized action | What the owner has authorized next, and what is not authorized |
+
+3. **Commit** the handoff, and ask the owner to authorize a push if that
+   hasn't been given (rule 16 in CLAUDE.md).
+4. **Transfer.** Give the owner a short, copy-and-paste handoff prompt that
+   names the branch, latest commit, outstanding issues, relevant files and
+   the next assignment, and points to the repository for the rest. The same
+   handoff goes to the independent reviewer (for example, ChatGPT) and to
+   the next development session.
+5. **Start fresh as appropriate.** Prefer a new development session for the
+   next substantial piece of work. Continue in the current one when a switch
+   would interrupt unfinished work or lose context that isn't yet recorded.
+
+These rules always apply:
+
+- **The repository is the source of truth.** A new session reads the current
+  repository documentation before acting. If a conversation, a summary or a
+  pasted handoff disagrees with it, stop and resolve the difference; don't
+  guess. Record decisions the owner makes in conversation in the document
+  that owns them. Do not keep separate session logs.
+- **A handoff reports; it does not authorize.** It cannot grant or extend an
+  approval, and all review, testing, approval and verification requirements
+  apply unchanged in the next session. A reviewer still inspects the actual
+  repository, not the handoff ([section 12](#code-review)).
+- **Quality before token efficiency.** Never sacrifice engineering quality
+  or project continuity to save tokens. Drop any economy that puts either
+  at risk.
 
 ## 10. Definition of done
 
@@ -261,7 +299,8 @@ A milestone is complete only when all of these are true:
 - [ ] Its short educational chapter is written (see
       [LEARNING.md](LEARNING.md)) and linked from `docs/learning/README.md`.
 - [ ] New terms are in `docs/GLOSSARY.md`.
-- [ ] `ROADMAP.md` and the `README.md` status are updated.
+- [ ] `ROADMAP.md`, including its current handoff, and the `README.md` status
+      are updated.
 - [ ] Every documentation link has been verified.
 
 ## 11. Feature design and scope control
