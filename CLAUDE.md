@@ -92,10 +92,15 @@ are imported at the end of this file, so they apply in full.
     affected code. Never trade coverage, reliability or data integrity for
     speed or tokens.
 21. End each phase with the concise phase report in
-    `docs/standards/WORKFLOW.md`, including context health. When a fresh
-    session is recommended, follow the handoff steps there. Scale all of this
-    to the real size and risk of the work: smaller steps must not mean more
-    administration.
+    `docs/standards/WORKFLOW.md`, including context health. When each
+    meaningful checkpoint closes, or a fresh session is recommended, prepare
+    the concise, repository-based handoff described in section 9 there. The
+    repository documentation, not a conversation, is the authoritative
+    source of project state. A handoff never replaces or relaxes a review,
+    test, approval or verification requirement, and engineering quality and
+    project continuity are never sacrificed for token efficiency. Scale all
+    of this to the real size and risk of the work: smaller steps must not
+    mean more administration.
 
 ### Design and scope
 

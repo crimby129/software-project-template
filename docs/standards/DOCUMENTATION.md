@@ -11,7 +11,7 @@ truth for its topic. Other documents link to it instead of repeating it.
 | --- | --- |
 | `README.md` | Project overview, current status, and links to every document below |
 | `REQUIREMENTS.md` | What the project must do; established requirements |
-| `ROADMAP.md` | Milestones, their scope and status |
+| `ROADMAP.md` | Milestones, their scope and status, and the current handoff |
 | `docs/ARCHITECTURE.md` | System design and the decision record |
 | `docs/DEVELOPMENT_LOG.md` | Chronological record of work, significant bugs and their resolutions |
 | `docs/TESTING.md` | Testing strategy, how to run tests, coverage and gaps |
@@ -38,6 +38,7 @@ one is wrong and fix it.
 | Tests are added or the way to run them changes | `docs/TESTING.md`, `README.md` commands |
 | A significant bug is diagnosed and fixed | `docs/DEVELOPMENT_LOG.md` bug entry |
 | A milestone starts or finishes | `ROADMAP.md` status, `README.md` status, development log entry |
+| A meaningful checkpoint closes | `ROADMAP.md` current handoff ([WORKFLOW.md](WORKFLOW.md#checkpoint-handoff-and-context-management)) |
 | A milestone is completed | Its chapter in `docs/learning/` and the table of contents |
 | An improvement is agreed for deferral, or a codebase audit is done | `ROADMAP.md` deferred improvements; a development log work entry for the audit |
 | A new technical term appears in the docs | `docs/GLOSSARY.md` |
