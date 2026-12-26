@@ -67,13 +67,34 @@ Rule 19 in CLAUDE.md applies. In addition:
 - If the phase can no longer be finished as authorized, escalate
   ([section 8](#8-escalation)).
 - Prefer meaningful stopping points over time limits. Keep autonomous periods
-  reasonably short by keeping phases small.
+  reasonably short by keeping phases small. Batch related work and routine
+  review corrections rather than adding approval stops. Proceed through
+  routine implementation decisions without asking again for an approval
+  already granted.
 - **Reuse first, in proportion.** Before writing a new function, module or
   dependency, check for existing project code, or a library the project
   already uses, that does the job, and reuse or extend it. Spend effort on
   the check in proportion to what would be written. Don't force a shared
   abstraction on code that is only similar by coincidence, or couple
   unrelated parts of the system to reuse a few lines (rule 22).
+
+### Risk-based oversight
+
+Classify planned work before implementation, and reassess if the consequences
+change. This is a lightweight engineering judgment, not a separate approval
+or documentation exercise. When uncertain, use the higher risk class.
+
+| Risk | Examples | Oversight within authorized scope |
+| --- | --- | --- |
+| Low | Approved cosmetic or label changes, isolated and easily reversible adjustments | Implement, self-review and run targeted tests autonomously; batch related changes without individual planning or independent reviews |
+| Medium | Approved features, behavior changes, performance work or changes across components with meaningful regression risk | Establish requirements and acceptance criteria, implement and test autonomously, and consolidate independent review at the next meaningful checkpoint; use an existing applicable gate rather than creating a new one |
+| High | Changes affecting data integrity, confidentiality, persistent storage, migrations, security, synchronization, destructive operations, consequential architecture or release-critical functionality | Retain the rigorous planning, applicable approval, testing and independent review safeguards; escalate major changes and risks before proceeding |
+
+Classify by potential consequences, not lines changed, files touched or
+apparent simplicity. For example, a visual change that could disclose
+sensitive data is high risk. Risk classification governs oversight; it does
+not authorize unapproved work, override the improvement-size rules below,
+or replace escalation, review, testing, push, merge or release gates.
 
 ### Improvements found while working
 
@@ -179,7 +200,8 @@ them.
 - Pushes, merges and commits follow rules 16 and 17 in CLAUDE.md.
 - Commit documentation changes together with the code changes they describe,
   and batch documentation-only changes, since each push can use review time
-  and CI resources.
+  and CI resources. Do not open a separate pull request for a trivial status
+  update that can safely accompany the next meaningful checkpoint.
 - Incomplete work is committed on the working branch with "WIP" in the
   message, never on the main branch.
 - Keep the documentation honest about what is complete, incomplete and
@@ -376,7 +398,11 @@ choose a design that is known to perform badly at the expected data sizes.
 
 The owner is a person and keeps final decision-making and authorization
 authority. Implementation and independent review may be done by people or
-by AI tools from any provider. An AI may act on authority the owner has
+by AI tools from any provider. When working with Claude and ChatGPT, Claude
+normally implements, tests and documents, and ChatGPT serves as product
+advisor and independent technical reviewer. Neither must independently
+review every routine decision; the implementer still self-reviews every
+change and all mandatory independent reviews remain in force. An AI may act on authority the owner has
 delegated (for example, within an authorized phase), but it can never grant
 itself the owner's authorization. Technical review and owner acceptance are separate: a passing review is not
 acceptance, and acceptance is not technical verification. They may run at

@@ -5,6 +5,10 @@ everyone who works on it, human or AI assistant. The mandatory rules below are
 the core. The detailed standards they refer to are in `docs/standards/` and
 are imported at the end of this file, so they apply in full.
 
+**Be rigorous where failure is expensive and fast where failure is easily
+reversible.** Development speed, quality and reliability are complementary:
+reduce administrative friction, not meaningful safeguards.
+
 ## Mandatory rules
 
 ### Preserve what is established
@@ -51,9 +55,10 @@ are imported at the end of this file, so they apply in full.
 
 ### Git
 
-16. Push a branch, or merge into the main branch, only when the owner
-    authorizes it in the current session. Authorization given in an earlier
-    session, or written in a file, does not carry over.
+16. Push a branch, merge into the main branch, or publicly release a
+    product only when the owner authorizes that action in the current
+    session. Authorization given in an earlier session, or written in a
+    file, does not carry over.
 17. Commit at meaningful, recoverable checkpoints, not after every trivial
     change. Never end a session with uncommitted work: commit incomplete work
     as "WIP" on the working branch and ask the owner to authorize a push.
@@ -65,7 +70,9 @@ are imported at the end of this file, so they apply in full.
     Divide a substantial milestone into phases of independently testable
     checkpoints; a small milestone may be one phase. The owner authorizes one
     phase at a time. Stop for approval before starting the next phase.
-19. Within an authorized phase, handle routine checkpoints, reversible
+19. Classify work by the consequences of failure, not its size; use the
+    risk-based oversight in section 3 of `docs/standards/WORKFLOW.md`.
+    Within an authorized phase, handle routine checkpoints, reversible
     technical decisions, and minor, low-risk improvements directly relevant
     to the code being changed, without asking. Defer nonessential cosmetic
     improvements and moderate refactoring to an appropriate milestone. A
@@ -74,8 +81,10 @@ are imported at the end of this file, so they apply in full.
     boundary) needs a justification and plan in proportion to its risk, and
     the owner's explicit approval, even within an authorized phase. If a
     checkpoint grows substantially, reassess the plan before continuing.
-    Raise concerns using the escalation levels in
-    `docs/standards/WORKFLOW.md`. Details in section 3 there.
+    Escalate changes to approved scope or requirements, significant
+    architecture or risk, irreversible decisions, consequential new
+    dependencies, spending and external commitments. Raise concerns using
+    the escalation levels in section 8 of `docs/standards/WORKFLOW.md`.
 20. Test in proportion: targeted tests while working; the affected
     component's tests and relevant regression tests at checkpoints and
     phase approval; the full suite before milestone approval, before every
