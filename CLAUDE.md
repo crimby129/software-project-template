@@ -55,13 +55,19 @@ reduce administrative friction, not meaningful safeguards.
 
 ### Git
 
-16. Push a branch, merge into the main branch, or publicly release a
-    product only when the owner authorizes that action in the current
-    session. Authorization given in an earlier session, or written in a
-    file, does not carry over.
+16. Merge into the main branch, or publicly release a product, only with
+    the owner's explicit approval of that specific merge or release, given
+    in the current session. Push a working branch only when the owner
+    authorizes it, either in the current session or for a whole phase. A
+    phase-wide authorization names the branch and phase, is recorded in the
+    current handoff in `ROADMAP.md`, and holds across sessions until that
+    phase ends. It never covers the main branch, a merge, a release or
+    another phase. No other authorization from an earlier session, or
+    written in a file, carries over.
 17. Commit at meaningful, recoverable checkpoints, not after every trivial
     change. Never end a session with uncommitted work: commit incomplete work
-    as "WIP" on the working branch and ask the owner to authorize a push.
+    as "WIP" on the working branch and ask the owner to authorize a push
+    if rule 16 does not already allow it.
 
 ### Planning, autonomy and testing
 
